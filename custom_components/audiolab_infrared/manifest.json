@@ -1,0 +1,16 @@
+{
+  "domain": "audiolab_infrared",
+  "name": "Audiolab Infrared",
+  "version": "0.1.0",
+  "config_flow": true,
+  "dependencies": [
+    "broadlink"
+  ],
+  "documentation": "https://github.com/sin7ek/audiolab-infrared",
+  "issue_tracker": "https://github.com/sin7ek/audiolab-infrared/issues",
+  "codeowners": [
+    "@sin7ek"
+  ],
+  "iot_class": "local_push",
+  "requirements": []
+}

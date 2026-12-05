@@ -1,0 +1,19 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Audiolab 9000A",
+        "description": "Select your BroadLink remote. Optional power sensor enables guarded on/off. Set threshold between measured standby and idle consumption.",
+        "data": {
+          "remote": "BroadLink remote",
+          "power_sensor": "Power sensor (optional)",
+          "threshold": "Power threshold (W)",
+          "learned_codes": "Use existing learned Audiolab 9000A commands (recommended if available)"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "This remote is already configured."
+    }
+  }
+}
