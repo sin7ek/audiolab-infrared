@@ -1,8 +1,8 @@
 """Captured IR variants, validated through HA named commands."""
 CODES = {
   "power_toggle": [
-    "JgAaABseHBw4OR0dHB0bHRwdOR0cORseHB0bAA0F",
-    "JgAaABweOBwcOR0dGx0cHRweOB0bORweHBwcAA0F"
+    "JgAaABwdGx05ORwdHB0cHRwdOB0cORwdHB0bAA0F",
+    "JgA0ABwdOB0bOhwdHB0bHR0dOB0cORwdHB0bAAs5Gx04Hhw5Gx0cHR0dHBw4HRw6HB0bHRwADQU="
   ],
   "mute": [
     "JgAYABsdHR04ORseHB0cHTgdHDkcHTg5HAANBQ==",

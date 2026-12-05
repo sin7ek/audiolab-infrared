@@ -34,7 +34,7 @@ class Controller:
             raise HomeAssistantError('BroadLink unavailable')
         data = {'entity_id': self.data['remote']}
         if self.data.get('learned_codes', True):
-            data.update(device='Audiolab 9000A', command=command)
+            data.update(device='Audiolab 9000A', command='power_test' if command == 'power_toggle' else command)
         else:
             index = self.next_variant.get(command, 0)
             data['command'] = 'b64:' + CODES[command][index]
