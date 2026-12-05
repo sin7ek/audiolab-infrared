@@ -3,7 +3,7 @@
 Small experimental Home Assistant integration for the Audiolab 9000A using BroadLink IR. Receiver control only; no audio streaming.
 
 ## Installation
-Add this repository to HACS as a custom Integration repository (repository access is required), or copy custom_components/audiolab_infrared into /config/custom_components/. Restart HA, then add Audiolab Infrared under Devices & services.
+On Home Assistant 2026.11 and later, open Settings > Marketplace and add this repository as a custom Integration repository (the GitHub repository must be public). On older versions, use HACS. The hacs.json metadata filename is intentionally retained for Marketplace compatibility. For private testing, copy custom_components/audiolab_infrared into /config/custom_components/. Restart HA, then add Audiolab Infrared under Devices & services.
 
 Select the BroadLink remote. Existing learned commands under device Audiolab 9000A are recommended; disable learned mode to try bundled captures (raw transmission not yet hardware-validated).
 
