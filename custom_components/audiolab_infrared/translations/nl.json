@@ -1,0 +1,32 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Audiolab 9000A",
+        "description": "Selecteer de BroadLink-afstandsbediening. Een optionele vermogenssensor maakt gecontroleerd aan- en uitschakelen mogelijk.",
+        "data": {
+          "remote": "BroadLink-afstandsbediening",
+          "power_sensor": "Vermogenssensor (optioneel)",
+          "threshold": "Schakeldrempel (W)",
+          "learned_codes": "Gebruik bestaande ingeleerde commando's (indien beschikbaar)"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Deze afstandsbediening is al geconfigureerd."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Audiolab 9000A-instellingen",
+        "description": "Selecteer een vermogenssensor in watt of maak het veld leeg om vermogensverificatie uit te schakelen. Kies een drempel tussen gemeten stand-by- en rustverbruik. Alleen deze integratie wordt opnieuw geladen.",
+        "data": {
+          "power_sensor": "Vermogenssensor (optioneel)",
+          "threshold": "Schakeldrempel (W)",
+          "learned_codes": "Gebruik ingeleerde commando's voor overige functies"
+        }
+      }
+    }
+  }
+}

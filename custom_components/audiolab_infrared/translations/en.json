@@ -15,5 +15,18 @@
     "abort": {
       "already_configured": "This remote is already configured."
     }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Audiolab 9000A settings",
+        "description": "Choose a power sensor in watts or clear the field to disable power verification. Set the threshold between measured standby and idle consumption. Only this integration reloads when saved.",
+        "data": {
+          "power_sensor": "Power sensor (optional)",
+          "threshold": "Power threshold (W)",
+          "learned_codes": "Use existing learned commands for non-power functions"
+        }
+      }
+    }
   }
 }

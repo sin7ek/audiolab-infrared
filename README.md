@@ -11,3 +11,6 @@ Optional power sensor: choose a sensor in watts and a threshold between measured
 
 ## Validation
 All 13 named IR functions were tested on the owner's hardware using alternate codes. Installation in HA was confirmed. Both raw power variants passed individual on/off tests with two repeats at 0.1 seconds. Repeated alternating operation through v0.1.2 still needs validation. No discrete codes are claimed.
+
+## Changing settings
+Open Settings > Devices & services > Audiolab Infrared > Configure. Change or clear the power sensor, adjust the threshold, or change learned-code mode. Saving reloads only this integration; existing entity IDs remain unchanged. Changing Python versions still requires a Core restart. The BroadLink selection remains fixed for the existing entry.

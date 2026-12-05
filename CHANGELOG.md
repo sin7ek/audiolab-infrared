@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.3
+- Add an options flow with automatic integration-only reload.
+- Change or remove the power sensor and adjust the threshold after installation.
+- Change learned-code mode without removing the integration.
+- Add Dutch configuration translations.
+
 ## 0.1.2
 - Use both tested single-frame power captures with two repeats and 0.1 second delay.
 - Alternate power variants between actions independently of learned mode.

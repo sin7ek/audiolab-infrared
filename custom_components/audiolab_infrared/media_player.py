@@ -17,7 +17,7 @@ class AudiolabReceiver(MediaPlayerEntity):
         self._attr_unique_id = entry.entry_id + '_receiver'
         self._attr_device_info = DeviceInfo(identifiers={('audiolab_infrared', entry.entry_id)}, name='Audiolab 9000A', manufacturer='Audiolab', model='9000A')
         self._attr_supported_features = MediaPlayerEntityFeature.VOLUME_STEP
-        if entry.data.get('power_sensor'):
+        if self.controller.data.get('power_sensor'):
             self._attr_supported_features |= MediaPlayerEntityFeature.TURN_ON | MediaPlayerEntityFeature.TURN_OFF
 
     @property
