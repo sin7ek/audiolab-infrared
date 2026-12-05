@@ -14,3 +14,8 @@ All 13 named IR functions were tested on the owner's hardware using alternate co
 
 ## Changing settings
 Open Settings > Devices & services > Audiolab Infrared > Configure. Change or clear the power sensor, adjust the threshold, or change learned-code mode. Saving reloads only this integration; existing entity IDs remain unchanged. Changing Python versions still requires a Core restart. The BroadLink selection remains fixed for the existing entry.
+
+## Power buttons
+Power On and Power Off are guarded by the optional power sensor and are unavailable without a valid reading. They use the existing verified-toggle path, not discrete IR codes. Power Toggle remains available independently. All IR buttons have individual Material Design icons.
+
+This is an unofficial community integration, not affiliated with Audiolab.

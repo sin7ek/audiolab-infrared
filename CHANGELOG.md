@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.4
+- Add sensor-guarded Power On and Power Off buttons; retain Power Toggle.
+- Assign individual MDI icons to all 15 buttons.
+- Keep existing entity IDs and IR transmission behavior.
+
 ## 0.1.3
 - Add an options flow with automatic integration-only reload.
 - Change or remove the power sensor and adjust the threshold after installation.
