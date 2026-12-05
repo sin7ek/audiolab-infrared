@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2
+- Use both tested single-frame power captures with two repeats and 0.1 second delay.
+- Alternate power variants between actions independently of learned mode.
+- Preserve sensor verification and avoid blind retries.
+- Leave all other IR commands unchanged.
+
 ## 0.1.1
 - Replace unreliable power captures with the tested power_test pair.
 - Route learned power commands to power_test.

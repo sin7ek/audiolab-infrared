@@ -2,7 +2,7 @@
 CODES = {
   "power_toggle": [
     "JgAaABwdGx05ORwdHB0cHRwdOB0cORwdHB0bAA0F",
-    "JgA0ABwdOB0bOhwdHB0bHR0dOB0cORwdHB0bAAs5Gx04Hhw5Gx0cHR0dHBw4HRw6HB0bHRwADQU="
+    "JgAaABwdOB0bOhwdHB0bHR0dOB0cORwdHB0bAA0F"
   ],
   "mute": [
     "JgAYABsdHR04ORseHB0cHTgdHDkcHTg5HAANBQ==",

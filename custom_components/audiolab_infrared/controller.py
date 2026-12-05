@@ -33,13 +33,16 @@ class Controller:
         if not self.available:
             raise HomeAssistantError('BroadLink unavailable')
         data = {'entity_id': self.data['remote']}
-        if self.data.get('learned_codes', True):
-            data.update(device='Audiolab 9000A', command='power_test' if command == 'power_toggle' else command)
+        raw = command == 'power_toggle' or not self.data.get('learned_codes', True)
+        if not raw:
+            data.update(device='Audiolab 9000A', command=command)
         else:
             index = self.next_variant.get(command, 0)
             data['command'] = 'b64:' + CODES[command][index]
+        if command == 'power_toggle':
+            data.update(num_repeats=2, delay_secs=0.1)
         await self.hass.services.async_call('remote', 'send_command', data, blocking=True)
-        if not self.data.get('learned_codes', True):
+        if raw:
             self.next_variant[command] = 1 - index
 
     async def send(self, command):
