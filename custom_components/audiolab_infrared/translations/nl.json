@@ -23,7 +23,7 @@
         "description": "Selecteer een vermogenssensor in watt of maak het veld leeg om vermogensverificatie uit te schakelen. Kies een drempel tussen gemeten stand-by- en rustverbruik. Alleen deze integratie wordt opnieuw geladen.",
         "data": {
           "power_sensor": "Vermogenssensor (optioneel)",
-          "threshold": "Schakeldrempel (W)",
+          "threshold": "Standby-drempel (W)",
           "learned_codes": "Gebruik ingeleerde commando's voor overige functies",
           "trigger_source": "Virtuele triggerbron",
           "wiim_host": "WiiM IPv4-adres",
@@ -31,14 +31,16 @@
           "trigger_interval": "Uitleesinterval",
           "auto_power_on": "Automatisch inschakelen",
           "auto_power_off": "Automatisch uitschakelen",
-          "off_delay": "Uitschakelvertraging"
+          "off_delay": "Uitschakelvertraging",
+          "on_threshold": "Ingeschakeld-drempel (W)"
         }
       }
     },
     "error": {
       "power_sensor_required": "Selecteer een vermogenssensor.",
       "invalid_ip": "Voer een geldig IPv4-adres in.",
-      "trigger_entity_required": "Selecteer een triggerentiteit."
+      "trigger_entity_required": "Selecteer een triggerentiteit.",
+      "invalid_threshold": "Ingeschakeld-drempel moet minstens gelijk zijn aan standby-drempel."
     }
   },
   "selector": {
