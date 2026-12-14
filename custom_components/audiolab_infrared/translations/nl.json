@@ -24,8 +24,29 @@
         "data": {
           "power_sensor": "Vermogenssensor (optioneel)",
           "threshold": "Schakeldrempel (W)",
-          "learned_codes": "Gebruik ingeleerde commando's voor overige functies"
+          "learned_codes": "Gebruik ingeleerde commando's voor overige functies",
+          "trigger_source": "Virtuele triggerbron",
+          "wiim_host": "WiiM IPv4-adres",
+          "trigger_entity": "Triggerentiteit",
+          "trigger_interval": "Uitleesinterval",
+          "auto_power_on": "Automatisch inschakelen",
+          "auto_power_off": "Automatisch uitschakelen",
+          "off_delay": "Uitschakelvertraging"
         }
+      }
+    },
+    "error": {
+      "power_sensor_required": "Selecteer een vermogenssensor.",
+      "invalid_ip": "Voer een geldig IPv4-adres in.",
+      "trigger_entity_required": "Selecteer een triggerentiteit."
+    }
+  },
+  "selector": {
+    "trigger_source": {
+      "options": {
+        "disabled": "Uitgeschakeld",
+        "wiim": "WiiM lokale API",
+        "entity": "Home Assistant-entiteit"
       }
     }
   }
