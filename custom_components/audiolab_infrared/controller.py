@@ -25,7 +25,15 @@ class Controller:
             watts = float(state.state)
             if not math.isfinite(watts) or state.attributes.get('unit_of_measurement') != 'W':
                 return None
-            return watts >= self.data['threshold']
+            if watts < 0:
+                return None
+            threshold = self.data['threshold']
+            on_threshold = self.data.get('on_threshold', threshold)
+            if watts >= on_threshold:
+                return True
+            if watts < threshold:
+                return False
+            return None
         except (ValueError, TypeError):
             return None
 
