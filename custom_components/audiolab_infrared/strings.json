@@ -24,8 +24,29 @@
         "data": {
           "power_sensor": "Power sensor (optional)",
           "threshold": "Power threshold (W)",
-          "learned_codes": "Use existing learned commands for non-power functions"
+          "learned_codes": "Use existing learned commands for non-power functions",
+          "trigger_source": "Virtual trigger source",
+          "wiim_host": "WiiM IPv4 address",
+          "trigger_entity": "Trigger entity",
+          "trigger_interval": "Polling interval",
+          "auto_power_on": "Automatic power on",
+          "auto_power_off": "Automatic power off",
+          "off_delay": "Power-off delay"
         }
+      }
+    },
+    "error": {
+      "power_sensor_required": "Select a power sensor.",
+      "invalid_ip": "Enter a valid IPv4 address.",
+      "trigger_entity_required": "Select a trigger entity."
+    }
+  },
+  "selector": {
+    "trigger_source": {
+      "options": {
+        "disabled": "Disabled",
+        "wiim": "WiiM local API",
+        "entity": "Home Assistant entity"
       }
     }
   }
