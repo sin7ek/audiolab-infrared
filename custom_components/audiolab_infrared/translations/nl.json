@@ -32,7 +32,8 @@
           "auto_power_on": "Automatisch inschakelen",
           "auto_power_off": "Automatisch uitschakelen",
           "off_delay": "Uitschakelvertraging",
-          "on_threshold": "Ingeschakeld-drempel (W)"
+          "on_threshold": "Ingeschakeld-drempel (W)",
+          "verification_timeout": "Verificatietimeout"
         }
       }
     },
