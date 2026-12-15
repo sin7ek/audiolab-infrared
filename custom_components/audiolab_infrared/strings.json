@@ -35,6 +35,13 @@
           "on_threshold": "Active power threshold (W)",
           "verification_timeout": "Power verification timeout"
         }
+      },
+      "source": {
+        "title": "Configure trigger source",
+        "data": {
+          "wiim_host": "WiiM IPv4 address",
+          "trigger_entity": "Trigger entity"
+        }
       }
     },
     "error": {
