@@ -5,6 +5,8 @@ import logging
 from homeassistant.helpers.dispatcher import async_dispatcher_send
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
+from .trigger_profiles import map_media_state
+
 _LOGGER = logging.getLogger(__name__)
 
 class VirtualTrigger:
@@ -19,6 +21,10 @@ class VirtualTrigger:
         self.off_since = None
 
     async def read(self):
+        if self.data.get("trigger_source") == "media_player":
+            state = self.hass.states.get(self.data.get("trigger_entity", ""))
+            return map_media_state(state.state if state else None,
+                self.data.get("trigger_profile", "playback"), self.data.get("active_states"))
         if self.data.get("trigger_source") == "entity":
             state = self.hass.states.get(self.data.get("trigger_entity", ""))
             return {"on": True, "off": False}.get(state.state) if state else None
