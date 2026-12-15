@@ -8,7 +8,8 @@
           "remote": "BroadLink-afstandsbediening",
           "power_sensor": "Vermogenssensor (optioneel)",
           "threshold": "Schakeldrempel (W)",
-          "learned_codes": "Gebruik bestaande ingeleerde commando's (indien beschikbaar)"
+          "learned_codes": "Gebruik bestaande ingeleerde commando's (indien beschikbaar)",
+          "power_supply_entity": "Voedingsschakelaar (optioneel, alleen uitlezen)"
         }
       }
     },
@@ -33,7 +34,8 @@
           "auto_power_off": "Automatisch uitschakelen",
           "off_delay": "Uitschakelvertraging",
           "on_threshold": "Ingeschakeld-drempel (W)",
-          "verification_timeout": "Verificatietimeout"
+          "verification_timeout": "Verificatietimeout",
+          "power_supply_entity": "Voedingsschakelaar (optioneel, alleen uitlezen)"
         }
       },
       "source": {
