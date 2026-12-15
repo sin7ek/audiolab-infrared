@@ -60,7 +60,7 @@ class VirtualTrigger:
                                 _LOGGER.info('Virtual trigger: verified automatic power on')
                             elif self.controller.power is True:
                                 self.controller.statistics.avoided()
-                    elif previous is True:
+                    elif previous is True and self.data.get("auto_power_off", False):
                         self.off_since = loop.time()
                     if (not current and self.off_since is not None
                             and self.data.get("auto_power_off", False)
