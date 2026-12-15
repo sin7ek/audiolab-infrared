@@ -44,7 +44,7 @@ class AudiolabConfigFlow(config_entries.ConfigFlow, domain="audiolab_infrared"):
             self._abort_if_unique_id_configured()
             return self.async_create_entry(title="Audiolab 9000A", data=user_input)
         return self.async_show_form(step_id="user", data_schema=vol.Schema({
-            vol.Required("remote"): selector.EntitySelector(selector.EntitySelectorConfig(domain="remote", integration="broadlink")),
+            vol.Required("remote"): selector.EntitySelector(selector.EntitySelectorConfig(filter=[{"domain":"remote","integration":"broadlink"},{"domain":"infrared","device_class":"emitter"}])),
             vol.Required("learned_codes", default=True): bool,
             vol.Optional("power_sensor"): selector.EntitySelector(selector.EntitySelectorConfig(domain="sensor", device_class="power")),
             vol.Optional("power_supply_entity"): selector.EntitySelector(selector.EntitySelectorConfig(domain="switch")),
@@ -79,6 +79,7 @@ class AudiolabOptionsFlow(config_entries.OptionsFlowWithReload):
                 selector.NumberSelectorConfig(min=0.1, max=100, step=0.1, unit_of_measurement="W", mode="box")
             ),
             vol.Required("learned_codes", default=current.get("learned_codes", True)): bool,
+            vol.Required("ir_modulation", default=current.get("ir_modulation", 38000)): selector.NumberSelector(selector.NumberSelectorConfig(min=30000,max=60000,step=1000,unit_of_measurement="Hz",mode="box")),
         })
         suggested = {key: current[key] for key in ("power_sensor", "power_supply_entity") if current.get(key)}
         return self.async_show_form(
