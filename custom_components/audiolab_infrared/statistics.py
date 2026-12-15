@@ -30,11 +30,14 @@ class Statistics:
     def tick(self, event=None):
         now = time.monotonic()
         current = self.controller.power
-        if self.previous is True:
+        if self.previous is True and current is not None:
             self.values["seconds"] += max(0, now - self.last)
         if current is True and self.previous is False:
             self.values["cycles"] += 1
-        self.previous = current
+        if current is not None:
+            self.previous = current
+        else:
+            self.previous = None
         self.last = now
         self.save()
 
