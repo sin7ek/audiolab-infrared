@@ -43,7 +43,13 @@ class VirtualTrigger:
         loop = asyncio.get_running_loop()
         while True:
             try:
-                current = await self.read()
+                try:
+                    current = await self.read()
+                except asyncio.CancelledError:
+                    raise
+                except Exception as exc:
+                    current = None
+                    _LOGGER.debug("Virtual trigger read failed: %s", exc)
                 self.publish(current)
                 if current is None:
                     self.previous = None
@@ -72,10 +78,8 @@ class VirtualTrigger:
             except asyncio.CancelledError:
                 raise
             except Exception as exc:
-                self.publish(None)
-                self.previous = None
                 self.off_since = None
-                _LOGGER.debug("Virtual trigger skipped: %s", exc)
+                _LOGGER.warning("Virtual trigger power action failed: %s", exc)
             await asyncio.sleep(self.data.get("trigger_interval", 1))
 
     def start(self, entry):
