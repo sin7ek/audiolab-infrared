@@ -2,6 +2,7 @@ import asyncio
 import math
 from homeassistant.exceptions import HomeAssistantError
 from .codes import CODES
+from .ir_backend import send_native
 
 class Controller:
     def __init__(self, hass, data):
@@ -13,7 +14,7 @@ class Controller:
     @property
     def available(self):
         state = self.hass.states.get(self.data['remote'])
-        return state is not None and state.state not in ('unknown', 'unavailable')
+        return state is not None and state.state != 'unavailable' and (self.data['remote'].startswith('infrared.') or state.state != 'unknown')
 
     @property
     def supply(self):
@@ -51,7 +52,12 @@ class Controller:
         if command == 'power_toggle' and self.data.get('power_supply_entity') and self.supply is not True:
             raise HomeAssistantError('Amplifier supply off or unknown; refusing power toggle')
         if not self.available:
-            raise HomeAssistantError('BroadLink unavailable')
+            raise HomeAssistantError('IR emitter unavailable')
+        if self.data['remote'].startswith('infrared.'):
+            index = self.next_variant.get(command, 0)
+            await send_native(self.hass, self.data['remote'], CODES[command][index], command == 'power_toggle', int(self.data.get('ir_modulation', 38000)))
+            self.next_variant[command] = 1 - index
+            return
         data = {'entity_id': self.data['remote']}
         raw = command == 'power_toggle' or not self.data.get('learned_codes', True)
         if not raw:
