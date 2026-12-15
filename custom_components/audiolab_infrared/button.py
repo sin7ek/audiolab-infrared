@@ -37,6 +37,8 @@ class IRButton(ButtonEntity):
         self._attr_device_info = DeviceInfo(identifiers={('audiolab_infrared', entry.entry_id)}, name='Audiolab 9000A', manufacturer='Audiolab', model='9000A')
     @property
     def available(self):
+        if self.command in ('power_on', 'power_off', 'power_toggle') and self.controller.data.get('power_supply_entity') and self.controller.supply is not True:
+            return False
         return self.controller.available and (self.command not in ('power_on', 'power_off') or self.controller.power is not None)
     async def async_added_to_hass(self):
         @callback
@@ -45,6 +47,8 @@ class IRButton(ButtonEntity):
         entities = [self.controller.data['remote']]
         if self.command in ('power_on', 'power_off') and (sensor := self.controller.data.get('power_sensor')):
             entities.append(sensor)
+        if self.command in ('power_on', 'power_off', 'power_toggle') and (supply := self.controller.data.get('power_supply_entity')):
+            entities.append(supply)
         self.async_on_remove(async_track_state_change_event(self.hass, entities, changed))
     async def async_press(self):
         if self.command in ('power_on', 'power_off'):
