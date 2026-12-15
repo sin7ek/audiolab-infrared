@@ -3,9 +3,8 @@
   "name": "Audiolab Infrared",
   "version": "0.2.3",
   "config_flow": true,
-  "dependencies": [
-    "broadlink"
-  ],
+  "dependencies": [],
+  "after_dependencies": ["broadlink", "infrared"],
   "documentation": "https://github.com/sin7ek/audiolab-infrared",
   "issue_tracker": "https://github.com/sin7ek/audiolab-infrared/issues",
   "codeowners": [
