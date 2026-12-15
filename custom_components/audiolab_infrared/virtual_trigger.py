@@ -13,6 +13,7 @@ class VirtualTrigger:
         self.data = controller.data
         self.task = None
         self.previous = None
+        self.current = None
         self.off_since = None
 
     async def read(self):
@@ -36,6 +37,7 @@ class VirtualTrigger:
         while True:
             try:
                 current = await self.read()
+                self.current = current
                 if current is None:
                     self.previous = None
                     self.off_since = None
@@ -47,6 +49,10 @@ class VirtualTrigger:
                         if previous is False and self.data.get("auto_power_on", True):
                             if self.controller.power is False:
                                 await self.controller.set_power(True)
+                                self.controller.statistics.automatic_on()
+                                _LOGGER.info('Virtual trigger: verified automatic power on')
+                            elif self.controller.power is True:
+                                self.controller.statistics.avoided()
                     elif previous is True:
                         self.off_since = loop.time()
                     if (not current and self.off_since is not None
@@ -55,9 +61,11 @@ class VirtualTrigger:
                         self.off_since = None
                         if self.controller.power is True:
                             await self.controller.set_power(False)
+                            _LOGGER.info('Virtual trigger: verified automatic power off')
             except asyncio.CancelledError:
                 raise
             except Exception as exc:
+                self.current = None
                 self.previous = None
                 self.off_since = None
                 _LOGGER.debug("Virtual trigger skipped: %s", exc)
