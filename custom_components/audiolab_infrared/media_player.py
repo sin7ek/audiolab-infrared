@@ -31,8 +31,9 @@ class AudiolabReceiver(MediaPlayerEntity):
 
     async def async_added_to_hass(self):
         entities = [self.controller.data['remote']]
-        if sensor := self.controller.data.get('power_sensor'):
-            entities.append(sensor)
+        for key in ('power_sensor', 'power_supply_entity'):
+            if sensor := self.controller.data.get(key):
+                entities.append(sensor)
         @callback
         def changed(event):
             self.async_write_ha_state()
