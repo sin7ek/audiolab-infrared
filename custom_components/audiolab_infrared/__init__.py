@@ -3,7 +3,7 @@ from .controller import Controller
 from .virtual_trigger import VirtualTrigger
 from .statistics import Statistics
 
-PLATFORMS = ["media_player", "button", "sensor", "binary_sensor"]
+PLATFORMS = ["media_player", "button", "sensor", "binary_sensor", "switch", "number"]
 
 async def async_setup_entry(hass, entry):
     controller = entry.runtime_data = Controller(hass, {**entry.data, **entry.options})
