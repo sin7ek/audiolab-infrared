@@ -5,7 +5,7 @@
         "title": "Audiolab 9000A",
         "description": "Selecteer de BroadLink-afstandsbediening. Een optionele vermogenssensor maakt gecontroleerd aan- en uitschakelen mogelijk.",
         "data": {
-          "remote": "BroadLink-afstandsbediening",
+          "remote": "BroadLink remote or native IR emitter",
           "power_sensor": "Vermogenssensor (optioneel)",
           "threshold": "Schakeldrempel (W)",
           "learned_codes": "Gebruik bestaande ingeleerde commando's (indien beschikbaar)",
@@ -35,7 +35,8 @@
           "off_delay": "Uitschakelvertraging",
           "on_threshold": "Ingeschakeld-drempel (W)",
           "verification_timeout": "Verificatietimeout",
-          "power_supply_entity": "Voedingsschakelaar (optioneel, alleen uitlezen)"
+          "power_supply_entity": "Voedingsschakelaar (optioneel, alleen uitlezen)",
+          "ir_modulation": "Native IR carrier frequency (Hz)"
         }
       },
       "source": {
