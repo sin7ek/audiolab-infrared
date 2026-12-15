@@ -35,6 +35,13 @@
           "on_threshold": "Ingeschakeld-drempel (W)",
           "verification_timeout": "Verificatietimeout"
         }
+      },
+      "source": {
+        "title": "Triggerbron instellen",
+        "data": {
+          "wiim_host": "WiiM IPv4-adres",
+          "trigger_entity": "Triggerentiteit"
+        }
       }
     },
     "error": {
