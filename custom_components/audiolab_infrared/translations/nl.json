@@ -42,7 +42,14 @@
         "title": "Triggerbron instellen",
         "data": {
           "wiim_host": "WiiM IPv4-adres",
-          "trigger_entity": "Triggerentiteit"
+          "trigger_entity": "Triggerentiteit",
+          "trigger_profile": "Trigger profile"
+        }
+      },
+      "custom": {
+        "title": "Custom active states",
+        "data": {
+          "active_states": "Active media player states"
         }
       }
     },
@@ -50,7 +57,8 @@
       "power_sensor_required": "Selecteer een vermogenssensor.",
       "invalid_ip": "Voer een geldig IPv4-adres in.",
       "trigger_entity_required": "Selecteer een triggerentiteit.",
-      "invalid_threshold": "Ingeschakeld-drempel moet minstens gelijk zijn aan standby-drempel."
+      "invalid_threshold": "Ingeschakeld-drempel moet minstens gelijk zijn aan standby-drempel.",
+      "active_states_required": "Select at least one active state."
     }
   },
   "selector": {
@@ -58,7 +66,15 @@
       "options": {
         "disabled": "Uitgeschakeld",
         "wiim": "WiiM lokale API",
-        "entity": "Home Assistant-entiteit"
+        "entity": "Home Assistant-entiteit",
+        "media_player": "Home Assistant media player"
+      }
+    },
+    "trigger_profile": {
+      "options": {
+        "playback": "Playback activity",
+        "power": "Device power",
+        "custom": "Custom states"
       }
     }
   }
