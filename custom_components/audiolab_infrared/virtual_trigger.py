@@ -2,6 +2,7 @@
 import asyncio
 import ipaddress
 import logging
+from homeassistant.helpers.dispatcher import async_dispatcher_send
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
 _LOGGER = logging.getLogger(__name__)
@@ -14,6 +15,7 @@ class VirtualTrigger:
         self.task = None
         self.previous = None
         self.current = None
+        self.signal = controller.statistics.signal + '_trigger'
         self.off_since = None
 
     async def read(self):
@@ -32,12 +34,17 @@ class VirtualTrigger:
         value = result.get("status")
         return bool(value) if type(value) is int and value in (0, 1) else None
 
+    def publish(self, current):
+        if self.current is not current:
+            self.current = current
+            async_dispatcher_send(self.hass, self.signal)
+
     async def run(self):
         loop = asyncio.get_running_loop()
         while True:
             try:
                 current = await self.read()
-                self.current = current
+                self.publish(current)
                 if current is None:
                     self.previous = None
                     self.off_since = None
@@ -65,7 +72,7 @@ class VirtualTrigger:
             except asyncio.CancelledError:
                 raise
             except Exception as exc:
-                self.current = None
+                self.publish(None)
                 self.previous = None
                 self.off_since = None
                 _LOGGER.debug("Virtual trigger skipped: %s", exc)
