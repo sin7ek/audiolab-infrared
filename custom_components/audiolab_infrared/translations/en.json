@@ -8,7 +8,8 @@
           "remote": "BroadLink remote",
           "power_sensor": "Power sensor (optional)",
           "threshold": "Power threshold (W)",
-          "learned_codes": "Use existing learned Audiolab 9000A commands (recommended if available)"
+          "learned_codes": "Use existing learned Audiolab 9000A commands (recommended if available)",
+          "power_supply_entity": "Power supply switch (optional, read-only)"
         }
       }
     },
@@ -33,7 +34,8 @@
           "auto_power_off": "Automatic power off",
           "off_delay": "Power-off delay",
           "on_threshold": "Active power threshold (W)",
-          "verification_timeout": "Power verification timeout"
+          "verification_timeout": "Power verification timeout",
+          "power_supply_entity": "Power supply switch (optional, read-only)"
         }
       },
       "source": {
