@@ -64,7 +64,7 @@ class Controller:
             if self.power == desired:
                 return
             await self._send('power_toggle')
-            for _ in range(30):
+            for _ in range(int(self.data.get('verification_timeout', 30))):
                 await asyncio.sleep(1)
                 if self.power == desired:
                     return
