@@ -25,8 +25,9 @@ class Statistics:
         self.previous = self.controller.power
         self.last = time.monotonic()
         self.listeners.append(async_track_time_interval(self.hass, self.tick, timedelta(seconds=30)))
-        if sensor := self.controller.data.get("power_sensor"):
-            self.listeners.append(async_track_state_change_event(self.hass, [sensor], self.tick))
+        entities = [self.controller.data[key] for key in ("power_sensor", "power_supply_entity") if self.controller.data.get(key)]
+        if entities:
+            self.listeners.append(async_track_state_change_event(self.hass, entities, self.tick))
 
     @callback
     def tick(self, event=None):
