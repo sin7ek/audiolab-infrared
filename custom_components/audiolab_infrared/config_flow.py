@@ -47,6 +47,7 @@ class AudiolabConfigFlow(config_entries.ConfigFlow, domain="audiolab_infrared"):
             vol.Required("remote"): selector.EntitySelector(selector.EntitySelectorConfig(domain="remote", integration="broadlink")),
             vol.Required("learned_codes", default=True): bool,
             vol.Optional("power_sensor"): selector.EntitySelector(selector.EntitySelectorConfig(domain="sensor", device_class="power")),
+            vol.Optional("power_supply_entity"): selector.EntitySelector(selector.EntitySelectorConfig(domain="switch")),
             vol.Required("threshold", default=5): selector.NumberSelector(selector.NumberSelectorConfig(min=0.1,max=100,step=0.1,unit_of_measurement="W",mode="box")),
         }))
 
@@ -56,7 +57,7 @@ class AudiolabOptionsFlow(config_entries.OptionsFlowWithReload):
         current = {**self.config_entry.data, **self.config_entry.options}
         errors = {}
         if user_input is not None:
-            self.pending = {**user_input, "power_sensor": user_input.get("power_sensor")}
+            self.pending = {**user_input, "power_sensor": user_input.get("power_sensor"), "power_supply_entity": user_input.get("power_supply_entity")}
             if user_input["on_threshold"] < user_input["threshold"]:
                 errors = {"on_threshold": "invalid_threshold"}
             elif user_input["trigger_source"] != "disabled" and not self.pending["power_sensor"]:
@@ -70,6 +71,7 @@ class AudiolabOptionsFlow(config_entries.OptionsFlowWithReload):
             **trigger_schema(current),
             vol.Required("verification_timeout", default=current.get("verification_timeout", 30)): selector.NumberSelector(selector.NumberSelectorConfig(min=5, max=120, step=1, unit_of_measurement="s", mode="box")),
             vol.Required("on_threshold", default=current.get("on_threshold", max(15, current.get("threshold", 5)))): selector.NumberSelector(selector.NumberSelectorConfig(min=0.1, max=200, step=0.1, unit_of_measurement="W", mode="box")),
+            vol.Optional("power_supply_entity"): selector.EntitySelector(selector.EntitySelectorConfig(domain="switch")),
             vol.Optional("power_sensor"): selector.EntitySelector(
                 selector.EntitySelectorConfig(domain="sensor", device_class="power")
             ),
@@ -78,7 +80,7 @@ class AudiolabOptionsFlow(config_entries.OptionsFlowWithReload):
             ),
             vol.Required("learned_codes", default=current.get("learned_codes", True)): bool,
         })
-        suggested = {key: current[key] for key in ("power_sensor",) if current.get(key)}
+        suggested = {key: current[key] for key in ("power_sensor", "power_supply_entity") if current.get(key)}
         return self.async_show_form(
             step_id="init",
             errors=errors,
