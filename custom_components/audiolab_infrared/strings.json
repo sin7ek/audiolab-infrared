@@ -32,7 +32,8 @@
           "auto_power_on": "Automatic power on",
           "auto_power_off": "Automatic power off",
           "off_delay": "Power-off delay",
-          "on_threshold": "Active power threshold (W)"
+          "on_threshold": "Active power threshold (W)",
+          "verification_timeout": "Power verification timeout"
         }
       }
     },
