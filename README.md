@@ -28,3 +28,8 @@ Diagnostic sensors show trigger state/connectivity, amplifier watts, observed of
 
 ## 0.2.2
 Live configuration entities allow changing auto power on/off, off delay and verification timeout (5–120 seconds). Changes are persisted in the config entry. Enabling auto-off while already idle does not start a timer until the next falling trigger edge. Auto-off remains disabled by default; no blind retries. Power reporting speed depends on the underlying meter. English entity names are retained.
+
+## Power-monitoring smart plug configuration (0.2.3)
+Keep the smart plug relay on. Set power-on behaviour to **On** (restore power after a mains outage), disable automatic shut-off and avoid external relay switching automations. Previous state is acceptable if the relay was on before the outage. Audiolab Infrared never switches the mains relay; amplifier control is via IR only.
+
+Optionally select the plug's switch entity as **Power supply switch** in integration options. The event-driven **Power supply status** diagnostic reflects the reported relay state, not measured mains voltage. If the relay is off, unavailable or unknown, amplifier power is unknown and power toggles are blocked, including manual raw toggle commands. No automatic catch-up or retry occurs when supply returns; a new trigger edge or explicit guarded command is required. Existing installations without this option retain their previous behaviour. Slow meter reporting may require a longer verification timeout. A relay reporting on does not guarantee that the amplifier is physically connected or powered.
