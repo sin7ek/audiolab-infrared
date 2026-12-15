@@ -70,6 +70,7 @@ class AudiolabOptionsFlow(config_entries.OptionsFlowWithReload):
         current = {**current, **(user_input or {})}
         schema = vol.Schema({
             **trigger_schema(current),
+            vol.Required("verification_timeout", default=current.get("verification_timeout", 30)): selector.NumberSelector(selector.NumberSelectorConfig(min=5, max=120, step=1, unit_of_measurement="s", mode="box")),
             vol.Required("on_threshold", default=current.get("on_threshold", max(15, current.get("threshold", 5)))): selector.NumberSelector(selector.NumberSelectorConfig(min=0.1, max=200, step=0.1, unit_of_measurement="W", mode="box")),
             vol.Optional("power_sensor"): selector.EntitySelector(
                 selector.EntitySelectorConfig(domain="sensor", device_class="power")
