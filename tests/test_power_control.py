@@ -60,3 +60,26 @@ class Tests(unittest.IsolatedAsyncioTestCase):
             with self.assertRaises(HomeAssistantError):
                 await controller.set_power(True)
         controller._send.assert_awaited_once_with("power_toggle")
+
+    async def test_supply_off_or_unknown_blocks_toggle(self):
+        for relay in ("off", "unknown", "unavailable", None):
+            controller, meter = self.controller(0)
+            controller.data["power_supply_entity"] = "switch.plug"
+            controller.hass.states.get = lambda entity: (
+                (types.SimpleNamespace(state=relay) if relay is not None else None)
+                if entity == "switch.plug" else meter
+            )
+            self.assertIsNone(controller.power)
+            with self.assertRaises(HomeAssistantError):
+                await controller.set_power(True)
+            controller._send.assert_not_awaited()
+
+    async def test_supply_on_preserves_power_feedback(self):
+        controller, meter = self.controller(0.4)
+        controller.data["power_supply_entity"] = "switch.plug"
+        controller.hass.states.get = lambda entity: (
+            types.SimpleNamespace(state="on") if entity == "switch.plug" else meter
+        )
+        self.assertIs(controller.power, False)
+        meter.state = "35"
+        self.assertIs(controller.power, True)
