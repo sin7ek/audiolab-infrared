@@ -6,7 +6,7 @@ from homeassistant.helpers import selector
 
 def trigger_schema(current):
     return {
-        vol.Required("trigger_source", default=current.get("trigger_source", "disabled")): selector.SelectSelector(selector.SelectSelectorConfig(options=["disabled", "wiim", "entity"], translation_key="trigger_source")),
+        vol.Required("trigger_source", default=current.get("trigger_source", "disabled")): selector.SelectSelector(selector.SelectSelectorConfig(options=["disabled", "wiim", "entity", "media_player"], translation_key="trigger_source")),
         vol.Required("trigger_interval", default=current.get("trigger_interval", 1)): selector.NumberSelector(selector.NumberSelectorConfig(min=1, max=60, step=1, unit_of_measurement="s", mode="box")),
         vol.Required("auto_power_on", default=current.get("auto_power_on", True)): bool,
         vol.Required("auto_power_off", default=current.get("auto_power_off", False)): bool,
@@ -94,13 +94,30 @@ class AudiolabOptionsFlow(config_entries.OptionsFlowWithReload):
         errors = {}
         if user_input is not None:
             data = {**self.pending, "wiim_host": None, "trigger_entity": None, **user_input}
+            if source == "media_player" and data.get("trigger_profile") == "custom":
+                self.pending = data
+                return await self.async_step_custom()
             errors = validate_trigger(data)
             if not errors:
                 return self.async_create_entry(data=data)
         field = str if source == "wiim" else selector.EntitySelector(
-            selector.EntitySelectorConfig(domain=["switch", "binary_sensor", "input_boolean"])
+            selector.EntitySelectorConfig(domain=["media_player"] if source == "media_player" else ["switch", "binary_sensor", "input_boolean"])
         )
-        schema = vol.Schema({vol.Required(key): field})
+        fields = {vol.Required(key): field}
+        if source == "media_player":
+            fields[vol.Required("trigger_profile", default=current.get("trigger_profile", "playback"))] = selector.SelectSelector(selector.SelectSelectorConfig(options=["playback", "power", "custom"], translation_key="trigger_profile"))
+        schema = vol.Schema(fields)
         suggested = {key: (user_input or {}).get(key, current.get(key))} if (user_input or {}).get(key, current.get(key)) else {}
         return self.async_show_form(step_id="source", errors=errors,
             data_schema=self.add_suggested_values_to_schema(schema, suggested))
+
+    async def async_step_custom(self, user_input=None):
+        current = {**self.config_entry.data, **self.config_entry.options}
+        if user_input and user_input.get("active_states"):
+            return self.async_create_entry(data={**self.pending, **user_input})
+        schema = vol.Schema({
+            vol.Required("active_states", default=current.get("active_states", ["playing", "buffering"])): selector.SelectSelector(
+                selector.SelectSelectorConfig(options=["playing", "buffering", "paused", "idle", "on", "off", "standby"], multiple=True))
+        })
+        return self.async_show_form(step_id="custom", data_schema=schema,
+            errors={"active_states": "active_states_required"} if user_input is not None else {})
