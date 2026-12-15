@@ -1,7 +1,34 @@
+import ipaddress
 import voluptuous as vol
 from homeassistant import config_entries
 from homeassistant.core import callback
 from homeassistant.helpers import selector
+
+def trigger_schema(current):
+    return {
+        vol.Required("trigger_source", default=current.get("trigger_source", "disabled")): selector.SelectSelector(selector.SelectSelectorConfig(options=["disabled", "wiim", "entity"], translation_key="trigger_source")),
+        vol.Required("trigger_interval", default=current.get("trigger_interval", 1)): selector.NumberSelector(selector.NumberSelectorConfig(min=1, max=60, step=1, unit_of_measurement="s", mode="box")),
+        vol.Required("auto_power_on", default=current.get("auto_power_on", True)): bool,
+        vol.Required("auto_power_off", default=current.get("auto_power_off", False)): bool,
+        vol.Required("off_delay", default=current.get("off_delay", 20)): selector.NumberSelector(selector.NumberSelectorConfig(min=0, max=120, step=1, unit_of_measurement="min", mode="box")),
+    }
+
+def validate_trigger(data):
+    if data.get("on_threshold", data["threshold"]) < data["threshold"]:
+        return {"on_threshold": "invalid_threshold"}
+    source = data.get("trigger_source", "disabled")
+    if source == "disabled":
+        return {}
+    if not data.get("power_sensor"):
+        return {"base": "power_sensor_required"}
+    if source == "wiim":
+        try:
+            ipaddress.IPv4Address(data.get("wiim_host", ""))
+        except (ValueError, TypeError):
+            return {"wiim_host": "invalid_ip"}
+    elif not data.get("trigger_entity"):
+        return {"trigger_entity": "trigger_entity_required"}
+    return {}
 
 class AudiolabConfigFlow(config_entries.ConfigFlow, domain="audiolab_infrared"):
     VERSION = 1
@@ -27,14 +54,22 @@ class AudiolabConfigFlow(config_entries.ConfigFlow, domain="audiolab_infrared"):
 class AudiolabOptionsFlow(config_entries.OptionsFlowWithReload):
     async def async_step_init(self, user_input=None):
         current = {**self.config_entry.data, **self.config_entry.options}
+        errors = {}
         if user_input is not None:
-            # Explicitly override the original sensor if the optional field is cleared.
-            return self.async_create_entry(data={
-                "power_sensor": user_input.get("power_sensor"),
-                "threshold": user_input["threshold"],
-                "learned_codes": user_input["learned_codes"],
-            })
+            self.pending = {**user_input, "power_sensor": user_input.get("power_sensor")}
+            if user_input["on_threshold"] < user_input["threshold"]:
+                errors = {"on_threshold": "invalid_threshold"}
+            elif user_input["trigger_source"] != "disabled" and not self.pending["power_sensor"]:
+                errors = {"base": "power_sensor_required"}
+            elif user_input["trigger_source"] == "disabled":
+                return self.async_create_entry(data={**self.pending, "wiim_host": None, "trigger_entity": None})
+            else:
+                return await self.async_step_source()
+        current = {**current, **(user_input or {})}
         schema = vol.Schema({
+            **trigger_schema(current),
+            vol.Required("verification_timeout", default=current.get("verification_timeout", 30)): selector.NumberSelector(selector.NumberSelectorConfig(min=5, max=120, step=1, unit_of_measurement="s", mode="box")),
+            vol.Required("on_threshold", default=current.get("on_threshold", max(15, current.get("threshold", 5)))): selector.NumberSelector(selector.NumberSelectorConfig(min=0.1, max=200, step=0.1, unit_of_measurement="W", mode="box")),
             vol.Optional("power_sensor"): selector.EntitySelector(
                 selector.EntitySelectorConfig(domain="sensor", device_class="power")
             ),
@@ -43,8 +78,27 @@ class AudiolabOptionsFlow(config_entries.OptionsFlowWithReload):
             ),
             vol.Required("learned_codes", default=current.get("learned_codes", True)): bool,
         })
-        suggested = {"power_sensor": current["power_sensor"]} if current.get("power_sensor") else {}
+        suggested = {key: current[key] for key in ("power_sensor",) if current.get(key)}
         return self.async_show_form(
             step_id="init",
+            errors=errors,
             data_schema=self.add_suggested_values_to_schema(schema, suggested),
         )
+
+    async def async_step_source(self, user_input=None):
+        current = {**self.config_entry.data, **self.config_entry.options}
+        source = self.pending["trigger_source"]
+        key = "wiim_host" if source == "wiim" else "trigger_entity"
+        errors = {}
+        if user_input is not None:
+            data = {**self.pending, "wiim_host": None, "trigger_entity": None, **user_input}
+            errors = validate_trigger(data)
+            if not errors:
+                return self.async_create_entry(data=data)
+        field = str if source == "wiim" else selector.EntitySelector(
+            selector.EntitySelectorConfig(domain=["switch", "binary_sensor", "input_boolean"])
+        )
+        schema = vol.Schema({vol.Required(key): field})
+        suggested = {key: (user_input or {}).get(key, current.get(key))} if (user_input or {}).get(key, current.get(key)) else {}
+        return self.async_show_form(step_id="source", errors=errors,
+            data_schema=self.add_suggested_values_to_schema(schema, suggested))

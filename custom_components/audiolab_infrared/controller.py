@@ -25,7 +25,15 @@ class Controller:
             watts = float(state.state)
             if not math.isfinite(watts) or state.attributes.get('unit_of_measurement') != 'W':
                 return None
-            return watts >= self.data['threshold']
+            if watts < 0:
+                return None
+            threshold = self.data['threshold']
+            on_threshold = self.data.get('on_threshold', threshold)
+            if watts >= on_threshold:
+                return True
+            if watts < threshold:
+                return False
+            return None
         except (ValueError, TypeError):
             return None
 
@@ -56,7 +64,7 @@ class Controller:
             if self.power == desired:
                 return
             await self._send('power_toggle')
-            for _ in range(30):
+            for _ in range(int(self.data.get('verification_timeout', 30))):
                 await asyncio.sleep(1)
                 if self.power == desired:
                     return

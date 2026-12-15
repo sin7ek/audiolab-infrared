@@ -23,9 +23,40 @@
         "description": "Choose a power sensor in watts or clear the field to disable power verification. Set the threshold between measured standby and idle consumption. Only this integration reloads when saved.",
         "data": {
           "power_sensor": "Power sensor (optional)",
-          "threshold": "Power threshold (W)",
-          "learned_codes": "Use existing learned commands for non-power functions"
+          "threshold": "Standby threshold (W)",
+          "learned_codes": "Use existing learned commands for non-power functions",
+          "trigger_source": "Virtual trigger source",
+          "wiim_host": "WiiM IPv4 address",
+          "trigger_entity": "Trigger entity",
+          "trigger_interval": "Polling interval",
+          "auto_power_on": "Automatic power on",
+          "auto_power_off": "Automatic power off",
+          "off_delay": "Power-off delay",
+          "on_threshold": "Active power threshold (W)",
+          "verification_timeout": "Power verification timeout"
         }
+      },
+      "source": {
+        "title": "Configure trigger source",
+        "data": {
+          "wiim_host": "WiiM IPv4 address",
+          "trigger_entity": "Trigger entity"
+        }
+      }
+    },
+    "error": {
+      "power_sensor_required": "Select a power sensor.",
+      "invalid_ip": "Enter a valid IPv4 address.",
+      "trigger_entity_required": "Select a trigger entity.",
+      "invalid_threshold": "Active threshold must be at least the standby threshold."
+    }
+  },
+  "selector": {
+    "trigger_source": {
+      "options": {
+        "disabled": "Disabled",
+        "wiim": "WiiM local API",
+        "entity": "Home Assistant entity"
       }
     }
   }
