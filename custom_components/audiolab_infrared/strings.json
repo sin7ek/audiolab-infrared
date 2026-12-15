@@ -42,7 +42,14 @@
         "title": "Configure trigger source",
         "data": {
           "wiim_host": "WiiM IPv4 address",
-          "trigger_entity": "Trigger entity"
+          "trigger_entity": "Trigger entity",
+          "trigger_profile": "Trigger profile"
+        }
+      },
+      "custom": {
+        "title": "Custom active states",
+        "data": {
+          "active_states": "Active media player states"
         }
       }
     },
@@ -50,7 +57,8 @@
       "power_sensor_required": "Select a power sensor.",
       "invalid_ip": "Enter a valid IPv4 address.",
       "trigger_entity_required": "Select a trigger entity.",
-      "invalid_threshold": "Active threshold must be at least the standby threshold."
+      "invalid_threshold": "Active threshold must be at least the standby threshold.",
+      "active_states_required": "Select at least one active state."
     }
   },
   "selector": {
@@ -58,7 +66,15 @@
       "options": {
         "disabled": "Disabled",
         "wiim": "WiiM local API",
-        "entity": "Home Assistant entity"
+        "entity": "Home Assistant entity",
+        "media_player": "Home Assistant media player"
+      }
+    },
+    "trigger_profile": {
+      "options": {
+        "playback": "Playback activity",
+        "power": "Device power",
+        "custom": "Custom states"
       }
     }
   }
