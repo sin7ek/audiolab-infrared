@@ -16,7 +16,17 @@ class Controller:
         return state is not None and state.state not in ('unknown', 'unavailable')
 
     @property
+    def supply(self):
+        entity = self.data.get("power_supply_entity")
+        if not entity:
+            return None
+        state = self.hass.states.get(entity)
+        return {"on": True, "off": False}.get(state.state) if state else None
+
+    @property
     def power(self):
+        if self.data.get("power_supply_entity") and self.supply is not True:
+            return None
         sensor = self.data.get('power_sensor')
         state = self.hass.states.get(sensor) if sensor else None
         if state is None:
@@ -38,6 +48,8 @@ class Controller:
             return None
 
     async def _send(self, command):
+        if command == 'power_toggle' and self.data.get('power_supply_entity') and self.supply is not True:
+            raise HomeAssistantError('Amplifier supply off or unknown; refusing power toggle')
         if not self.available:
             raise HomeAssistantError('BroadLink unavailable')
         data = {'entity_id': self.data['remote']}
@@ -66,6 +78,8 @@ class Controller:
             await self._send('power_toggle')
             for _ in range(int(self.data.get('verification_timeout', 30))):
                 await asyncio.sleep(1)
+                if self.data.get('power_supply_entity') and self.supply is not True:
+                    raise HomeAssistantError('Amplifier supply lost during verification; no retry')
                 if self.power == desired:
                     return
             raise HomeAssistantError('Power change not verified; no automatic retry')
